@@ -115,6 +115,9 @@
       "FixtureFinal": {
         "$ref": "./fixtures.openapi.json#/components/schemas/FixtureFinal"
       },
+      "FixtureTeamFlags": {
+        "$ref": "./fixtures.openapi.json#/components/schemas/FixtureTeamFlags"
+      },
       "FixtureDTO": {
         "$ref": "./fixtures.openapi.json#/components/schemas/FixtureDTO"
       },

@@ -164,12 +164,19 @@ export interface components {
       firstLegResult: components['schemas']['Goals'] | null;
       winnerOfFinal: components['schemas']['TeamId'] | null;
     };
+    /** @description An omitted team has no known value. */
+    FixtureTeamFlags: {
+      home?: boolean;
+      away?: boolean;
+    };
     FixtureDTO: {
       _id: components['schemas']['MongoDbId'];
       fixture: components['schemas']['Fixture'];
       league: components['schemas']['FixtureLeague'];
       teams: components['schemas']['MatchTeams'];
       goals: components['schemas']['Goals'];
+      hasRedCard?: components['schemas']['FixtureTeamFlags'];
+      hasTopScorer?: components['schemas']['FixtureTeamFlags'];
       score: components['schemas']['Score'];
     };
     ExtendedFixtureDTO: components['schemas']['FixtureDTO'] & {

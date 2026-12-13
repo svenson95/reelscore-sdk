@@ -298,6 +298,15 @@
         },
         "required": ["firstLegResult", "winnerOfFinal"]
       },
+      "FixtureTeamFlags": {
+        "type": "object",
+        "description": "An omitted team has no known value.",
+        "properties": {
+          "home": { "type": "boolean" },
+          "away": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      },
       "FixtureDTO": {
         "type": "object",
         "properties": {
@@ -306,6 +315,8 @@
           "league": { "$ref": "#/components/schemas/FixtureLeague" },
           "teams": { "$ref": "#/components/schemas/MatchTeams" },
           "goals": { "$ref": "#/components/schemas/Goals" },
+          "hasRedCard": { "$ref": "#/components/schemas/FixtureTeamFlags" },
+          "hasTopScorer": { "$ref": "#/components/schemas/FixtureTeamFlags" },
           "score": { "$ref": "#/components/schemas/Score" }
         },
         "required": ["_id", "fixture", "league", "teams", "goals", "score"]
