@@ -104,3 +104,22 @@ test('match responses preserve event goals and nullable assist and extra time', 
   delete response.highlights[0].team.goals;
   assert.equal(validateResponse(response), false);
 });
+
+test('overview flags accept known team values and preserve missing data', () => {
+  const validate = createSchemaValidator('FixtureDTO');
+
+  assert.equal(validate(fixture), true);
+  assert.equal(
+    validate({
+      ...fixture,
+      hasRedCard: { home: true, away: false },
+      hasTopScorer: { away: true },
+    }),
+    true
+  );
+
+  for (const flag of ['hasRedCard', 'hasTopScorer']) {
+    assert.equal(validate({ ...fixture, [flag]: { home: 'false' } }), false);
+    assert.equal(validate({ ...fixture, [flag]: { away: null } }), false);
+  }
+});

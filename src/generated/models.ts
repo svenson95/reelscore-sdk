@@ -37,6 +37,7 @@ export type MatchTeams = components['schemas']['MatchTeams'];
 export type Goals = components['schemas']['Goals'];
 export type Score = components['schemas']['Score'];
 export type FixtureFinal = components['schemas']['FixtureFinal'];
+export type FixtureTeamFlags = components['schemas']['FixtureTeamFlags'];
 export type FixtureDTO = components['schemas']['FixtureDTO'];
 export type ExtendedFixtureDTO = components['schemas']['ExtendedFixtureDTO'];
 export type PredictionProbability =
