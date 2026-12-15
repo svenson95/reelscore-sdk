@@ -157,4 +157,36 @@ for (const format of ['ESM', 'CommonJS']) {
       rounds.map((round) => [round])
     );
   });
+
+  test(`${format}: historical Champions League groups share matchdays`, () => {
+    const championsLeague = values.COMPETITION_ID.EUROPA_UEFA_CHAMPIONS_LEAGUE;
+    const europaLeague = values.COMPETITION_ID.EUROPA_UEFA_EURO_LEAGUE;
+    const historicalRounds = Object.values(
+      values.COMPETITION_ROUNDS[2023][championsLeague]
+    );
+    const firstMatchday = historicalRounds.filter((round) =>
+      /^Group [A-H] - 1$/.test(round)
+    );
+
+    assert.equal(firstMatchday.length, 8);
+    assert.deepEqual(
+      functions
+        .groupCompetitionRounds(championsLeague, historicalRounds)
+        .slice(4, 7),
+      [['Play-offs'], firstMatchday, historicalRounds.slice(13, 21)]
+    );
+
+    for (const [competition, season] of [
+      [europaLeague, 2023],
+      [championsLeague, 2025],
+    ]) {
+      const rounds = Object.values(
+        values.COMPETITION_ROUNDS[season][competition]
+      );
+      assert.deepEqual(
+        functions.groupCompetitionRounds(competition, rounds),
+        rounds.map((round) => [round])
+      );
+    }
+  });
 }
