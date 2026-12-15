@@ -135,7 +135,8 @@ Import `parseSplitRound` and `groupCompetitionRounds` from `reelscore-sdk/helper
 Call the helpers with provider rounds from one competition and season at a time.
 
 - `parseSplitRound(competitionId, round)` recognizes Nations League rounds such
-  as `League A - 6` and European Championship rounds such as `Group A - 1`.
+  as `League A - 6` and split group rounds such as `Group A - 1` in the European
+  Championship and historical Champions League.
   It returns the original string, matchday number, phase, subdivision kind and
   subdivision label. Other rounds return `undefined`.
 - `groupCompetitionRounds(competitionId, rounds)` returns one array of original
