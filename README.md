@@ -129,6 +129,30 @@ Controller-only database, cron and remaining provider models remain in that
 repository. The controller has additional provider models and different file
 organization, so replacing its entire model tree automatically is inappropriate.
 
+## Logical matchdays
+
+Import `parseSplitRound` and `groupCompetitionRounds` from `reelscore-sdk/helpers`.
+Call the helpers with provider rounds from one competition and season at a time.
+
+- `parseSplitRound(competitionId, round)` recognizes Nations League rounds such
+  as `League A - 6` and European Championship rounds such as `Group A - 1`.
+  It returns the original string, matchday number, phase, subdivision kind and
+  subdivision label. Other rounds return `undefined`.
+- `groupCompetitionRounds(competitionId, rounds)` returns one array of original
+  provider strings per logical round. It deduplicates exact strings and orders
+  recognized matchdays numerically within their phase. Available subdivisions
+  retain their input order. Standalone rounds keep their relative input order
+  and their slots among the groups. Supply the existing chronological order for
+  phases and standalone rounds.
+
+After the SDK merge, the controller can count groups within the Daily Fetch
+window, expand selected groups to their original provider strings and fetch
+each available part once, including for matchdays already in progress. The
+Competition Page follows the controller merge. It can count logical matchdays
+while applying its existing fixture filters and use subdivision kinds to render
+`6. Spieltag - Liga A` and `#6 Liga A` in German while retaining group labels for
+actual groups.
+
 ## Swift models
 
 The package exports the generated standalone document as `reelscore-sdk/openapi`.
