@@ -92,4 +92,101 @@ for (const format of ['ESM', 'CommonJS']) {
     );
     assert.equal(values.COMPETITION_ROUNDS[2026][78][1], 'Regular Season - 1');
   });
+
+  test(`${format}: split matchdays group unsorted and incomplete provider rounds`, () => {
+    const competition = values.COMPETITION_ID.INTERNATIONAL_UEFA_NATIONS_LEAGUE;
+    const rounds = Object.freeze([
+      'League B - 10',
+      'League D - 2',
+      'League A - 1',
+      'League C - 10',
+      'League B - 1',
+      'League D - 2',
+      'League C - 1',
+      'League D - 1',
+      'Final',
+    ]);
+
+    assert.deepEqual(functions.groupCompetitionRounds(competition, rounds), [
+      ['League A - 1', 'League B - 1', 'League C - 1', 'League D - 1'],
+      ['League D - 2'],
+      ['League B - 10', 'League C - 10'],
+      ['Final'],
+    ]);
+    assert.deepEqual(functions.parseSplitRound(competition, 'League A - 6'), {
+      phase: 'league-stage',
+      subdivision: 'league',
+      round: 'League A - 6',
+      matchday: 6,
+      label: 'A',
+    });
+  });
+
+  test(`${format}: only the recognized split phase is grouped for each competition`, () => {
+    const euro = values.COMPETITION_ID.INTERNATIONAL_EURO_CHAMPIONSHIP;
+    const bundesliga = values.COMPETITION_ID.GERMANY_BUNDESLIGA;
+    const rounds = [
+      'Group C - 2',
+      'League A - 1',
+      'Group B - 1',
+      'Group A - 1',
+      'Group Stage - 1',
+      'Regular Season - 3',
+      'Regular Season - 1',
+      'Round of 16',
+      'Quarter-finals',
+      'Play-offs A/B',
+      'Group Z - 9007199254740992',
+    ];
+
+    assert.deepEqual(functions.parseSplitRound(euro, 'Group B - 1'), {
+      phase: 'group-stage',
+      subdivision: 'group',
+      round: 'Group B - 1',
+      matchday: 1,
+      label: 'B',
+    });
+    assert.deepEqual(functions.groupCompetitionRounds(euro, rounds), [
+      ['Group B - 1', 'Group A - 1'],
+      ['League A - 1'],
+      ['Group C - 2'],
+      ...rounds.slice(4).map((round) => [round]),
+    ]);
+    assert.deepEqual(
+      functions.groupCompetitionRounds(bundesliga, rounds),
+      rounds.map((round) => [round])
+    );
+  });
+
+  test(`${format}: historical Champions League groups share matchdays`, () => {
+    const championsLeague = values.COMPETITION_ID.EUROPA_UEFA_CHAMPIONS_LEAGUE;
+    const europaLeague = values.COMPETITION_ID.EUROPA_UEFA_EURO_LEAGUE;
+    const historicalRounds = Object.values(
+      values.COMPETITION_ROUNDS[2023][championsLeague]
+    );
+    const firstMatchday = historicalRounds.filter((round) =>
+      /^Group [A-H] - 1$/.test(round)
+    );
+
+    assert.equal(firstMatchday.length, 8);
+    assert.deepEqual(
+      functions
+        .groupCompetitionRounds(championsLeague, historicalRounds)
+        .slice(4, 7),
+      [['Play-offs'], firstMatchday, historicalRounds.slice(13, 21)]
+    );
+
+    for (const [competition, season] of [
+      [europaLeague, 2023],
+      [championsLeague, 2025],
+    ]) {
+      const rounds = Object.values(
+        values.COMPETITION_ROUNDS[season][competition]
+      );
+      assert.deepEqual(
+        functions.groupCompetitionRounds(competition, rounds),
+        rounds.map((round) => [round])
+      );
+    }
+  });
 }
